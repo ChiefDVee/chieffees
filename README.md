@@ -64,19 +64,12 @@ server, e.g.:
 
 Then visit `http://localhost:8000`.
 
-## Deploying to GitHub Pages
+## Deploying
 
-1. Push this folder as the root of its own repository (already done for
-   `ChiefDVee/chieffees`).
-2. In the repo settings → **Pages**, set:
-   - Source: `Deploy from a branch`
-   - Branch: `main`, folder: `/ (root)`
-3. GitHub Pages serves static sites from **public** repositories for free —
-   the repo must be public for Pages to be available at no cost.
-4. Custom domain: `CNAME` contains `fees.chiefke.com` (DNS: CNAME `fees` →
-   `chiefdvee.github.io` at Porkbun). The site is live at
-   `https://fees.chiefke.com/`; the old `https://chiefdvee.github.io/chieffees/`
-   redirects there. All asset paths are relative, so both roots work.
+The site is served by the chiefke app on `https://www.chiefke.com/chieffees/`
+(sitebuild in `21_CHIEFKE`, deployed with `chief-deploy.command fees`).
+GitHub Pages is off (retired 2026-12-10); there is no `CNAME` and
+`fees.chiefke.com` is no longer used. All asset paths are relative.
 
 No CI, no secrets, no server-side code — it's just three static files calling
 a public API directly from the browser.
