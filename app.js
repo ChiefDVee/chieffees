@@ -53,6 +53,23 @@
     lastUpdated: document.getElementById("last-updated"),
   };
 
+  // ---- Language (tool-lang.js, texts in the i18n block of index.html) ----
+  // Every figure goes through put(): a language switch runs the same function again on the data already here, without any request.
+  const T = ToolLang.t;
+  const isNl = () => ToolLang.lang() === "nl";
+  const painted = new Map();
+
+  function put(el, text) {
+    painted.set(el, text);
+    el.textContent = text();
+  }
+
+  // Dutch pages show Belgian notation (1.234,5 and 17/12/2026); English pages are unchanged.
+  function fixed(n, digits) {
+    if (!isNl()) return n.toFixed(digits);
+    return new Intl.NumberFormat("nl-BE", { minimumFractionDigits: digits, maximumFractionDigits: digits }).format(n);
+  }
+
   function fmtTime(d) {
     return d.toLocaleTimeString(undefined, { hour12: false });
   }
@@ -67,12 +84,12 @@
   }
 
   function fmtInt(n) {
-    return new Intl.NumberFormat("en-US").format(Math.round(n));
+    return new Intl.NumberFormat(isNl() ? "nl-BE" : "en-US").format(Math.round(n));
   }
 
   function fmtFee(n) {
     if (n === null || n === undefined || Number.isNaN(n)) return "—";
-    return Number.isInteger(n) ? String(n) : n.toFixed(1);
+    return Number.isInteger(n) ? String(n) : fixed(n, 1);
   }
 
   async function fetchJSON(url) {
@@ -92,13 +109,13 @@
     try {
       const text = await fetchText(API.height);
       const height = parseInt(text.trim(), 10);
-      els.blockHeight.textContent = fmtInt(height);
+      put(els.blockHeight, () => fmtInt(height));
       state.blockHeight = height;
       noteTipHeight(height);
       setDot("height", true);
     } catch (err) {
       console.error("[chief-fees] updateBlockHeight failed:", err);
-      els.blockHeight.textContent = "—";
+      put(els.blockHeight, () => "—");
       setDot("height", false);
     }
   }
@@ -120,9 +137,9 @@
       const prevMedium = state.fees ? state.fees.halfHourFee : null;
       const prevSlow = state.fees ? state.fees.economyFee : null;
 
-      els.feeFast.textContent = fmtFee(data.fastestFee);
-      els.feeMedium.textContent = fmtFee(data.halfHourFee);
-      els.feeSlow.textContent = fmtFee(data.economyFee);
+      put(els.feeFast, () => fmtFee(data.fastestFee));
+      put(els.feeMedium, () => fmtFee(data.halfHourFee));
+      put(els.feeSlow, () => fmtFee(data.economyFee));
 
       if (prevFast !== null && prevFast !== data.fastestFee) pulseCard("fast");
       if (prevMedium !== null && prevMedium !== data.halfHourFee) pulseCard("medium");
@@ -133,9 +150,9 @@
       runCalculator();
     } catch (err) {
       console.error("[chief-fees] updateFees failed:", err);
-      els.feeFast.textContent = "—";
-      els.feeMedium.textContent = "—";
-      els.feeSlow.textContent = "—";
+      put(els.feeFast, () => "—");
+      put(els.feeMedium, () => "—");
+      put(els.feeSlow, () => "—");
       setDot("fees", false);
     }
   }
@@ -147,33 +164,33 @@
       const next = Array.isArray(data) ? data[0] : null;
       if (!next) throw new Error("no mempool blocks returned");
 
-      els.nbMedian.textContent = fmtFee(next.medianFee);
+      put(els.nbMedian, () => fmtFee(next.medianFee));
 
       const txCount = next.nTx ?? next.n_tx ?? null;
-      els.nbTxCount.textContent = txCount !== null ? fmtInt(txCount) : "—";
+      put(els.nbTxCount, () => txCount !== null ? fmtInt(txCount) : "—");
 
       const range = Array.isArray(next.feeRange) ? next.feeRange : null;
       if (range && range.length) {
         const lo = range[0];
         const hi = range[range.length - 1];
-        els.nbRange.textContent = `${fmtFee(lo)} – ${fmtFee(hi)}`;
+        put(els.nbRange, () => `${fmtFee(lo)} – ${fmtFee(hi)}`);
       } else {
-        els.nbRange.textContent = "—";
+        put(els.nbRange, () => "—");
       }
 
       const vsize = next.blockVSize ?? next.blockSize ?? 0;
       const fillPct = Math.max(0, Math.min(100, (vsize / BLOCK_VSIZE_MAX) * 100));
-      els.nbFillPct.textContent = `${fillPct.toFixed(1)}%`;
+      put(els.nbFillPct, () => `${fixed(fillPct, 1)}%`);
       els.nbFillBar.style.width = `${fillPct}%`;
 
       state.nextBlock = { medianFee: next.medianFee ?? null, txCount, feeRange: range, fillPct };
       setDot("nextblock", true);
     } catch (err) {
       console.error("[chief-fees] updateNextBlock failed:", err);
-      els.nbMedian.textContent = "—";
-      els.nbTxCount.textContent = "—";
-      els.nbRange.textContent = "—";
-      els.nbFillPct.textContent = "—";
+      put(els.nbMedian, () => "—");
+      put(els.nbTxCount, () => "—");
+      put(els.nbRange, () => "—");
+      put(els.nbFillPct, () => "—");
       els.nbFillBar.style.width = "0%";
       setDot("nextblock", false);
     }
@@ -242,7 +259,7 @@
       const data = await fetchJSON(API.hashrate);
       const current = data.currentHashrate;
       const ehs = current / 1e18;
-      els.hashrateValue.textContent = ehs.toFixed(1);
+      put(els.hashrateValue, () => fixed(ehs, 1));
       state.hashrateEHs = ehs;
 
       const series = Array.isArray(data.hashrates)
@@ -253,7 +270,7 @@
       setDot("hashrate", true);
     } catch (err) {
       console.error("[chief-fees] updateHashrate failed:", err);
-      els.hashrateValue.textContent = "—";
+      put(els.hashrateValue, () => "—");
       setDot("hashrate", false);
     }
   }
@@ -272,38 +289,35 @@
     try {
       const data = await fetchJSON(API.difficulty);
 
-      els.diffRemainingBlocks.textContent = fmtInt(data.remainingBlocks);
+      put(els.diffRemainingBlocks, () => fmtInt(data.remainingBlocks));
 
       const change = data.difficultyChange;
       const sign = change > 0 ? "+" : "";
-      els.diffChange.textContent = `${sign}${change.toFixed(2)}%`;
+      put(els.diffChange, () => `${sign}${fixed(change, 2)}%`);
       els.diffChange.classList.remove("positive", "negative");
       els.diffChange.classList.add(change > 0 ? "positive" : "negative");
       els.diffRingFg.style.stroke = change > 0 ? "var(--red)" : "var(--accent)";
 
       if (data.estimatedRetargetDate) {
         const d = new Date(data.estimatedRetargetDate);
-        els.diffDate.textContent = d.toLocaleString(undefined, {
-          month: "short",
-          day: "numeric",
-          hour: "2-digit",
-          minute: "2-digit",
-        });
+        put(els.diffDate, () => isNl()
+          ? d.toLocaleString("nl-BE", { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" })
+          : d.toLocaleString(undefined, { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" }));
       } else {
-        els.diffDate.textContent = "—";
+        put(els.diffDate, () => "—");
       }
 
       const progress = data.progressPercent ?? 0;
-      els.diffProgress.textContent = `${progress.toFixed(1)}%`;
+      put(els.diffProgress, () => `${fixed(progress, 1)}%`);
       updateDifficultyRing(progress);
 
       setDot("difficulty", true);
     } catch (err) {
       console.error("[chief-fees] updateDifficulty failed:", err);
-      els.diffRemainingBlocks.textContent = "—";
-      els.diffChange.textContent = "—";
-      els.diffDate.textContent = "—";
-      els.diffProgress.textContent = "—";
+      put(els.diffRemainingBlocks, () => "—");
+      put(els.diffChange, () => "—");
+      put(els.diffDate, () => "—");
+      put(els.diffProgress, () => "—");
       updateDifficultyRing(0);
       setDot("difficulty", false);
     }
@@ -330,8 +344,8 @@
     const tier = els.calcTier.value;
 
     if (!state.fees || !size || size <= 0) {
-      els.calcSats.textContent = "— sats";
-      els.calcEur.textContent = "— €";
+      put(els.calcSats, () => "— sats");
+      put(els.calcEur, () => "— €");
       return;
     }
 
@@ -342,19 +356,19 @@
     };
     const rate = rateMap[tier];
     if (rate === undefined || rate === null) {
-      els.calcSats.textContent = "— sats";
-      els.calcEur.textContent = "— €";
+      put(els.calcSats, () => "— sats");
+      put(els.calcEur, () => "— €");
       return;
     }
 
     const totalSats = Math.round(rate * size);
-    els.calcSats.textContent = `${fmtInt(totalSats)} sats`;
+    put(els.calcSats, () => `${fmtInt(totalSats)} sats`);
 
     if (state.prices && state.prices.EUR) {
       const eur = (totalSats / 1e8) * state.prices.EUR;
-      els.calcEur.textContent = `${eur < 0.01 ? "<0.01" : eur.toFixed(2)} €`;
+      put(els.calcEur, () => `${eur < 0.01 ? "<" + fixed(0.01, 2) : fixed(eur, 2)} €`);
     } else {
-      els.calcEur.textContent = "— €";
+      put(els.calcEur, () => "— €");
     }
   }
 
@@ -1116,7 +1130,7 @@
     const fontPx = Math.max(8, Math.round(4.4 * scale));
     ctx.font = `${fontPx}px ui-monospace, monospace`;
     ctx.textAlign = "center";
-    const label = `waiting for miner · ${mins} min since last block`;
+    const label = T("waiting", { min: mins });
     const textW = ctx.measureText(label).width;
     const padX = 3 * scale;
     const padY = Math.max(1, Math.round(scale));
@@ -1271,7 +1285,7 @@
       syncSceneFromState();
       const now = new Date();
       if (els.lastUpdated) {
-        els.lastUpdated.textContent = fmtTime(now);
+        put(els.lastUpdated, () => fmtTime(now));
       }
       console.debug(`[chief-fees] refresh cycle complete ${now.toISOString()}`);
     } catch (err) {
@@ -1282,7 +1296,13 @@
     }
   }
 
+  ToolLang.on(() => {
+    painted.forEach((text, el) => { el.textContent = text(); });
+    renderSceneFrame(performance.now()); // reduced motion has no frame loop
+  });
+
   function init() {
+    if (ToolLang.leaving()) return; // on the way to the address of the saved language: no requests
     initCalculator();
     initScene();
     refreshAll();

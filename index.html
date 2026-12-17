@@ -1,22 +1,31 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-langs="en nl" data-lang-base="/chieffees/" data-lang-sub="" data-hub="/" data-title-key="meta_title">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script src="tool-lang.js"></script>
+<!-- HEADMETA:START -->
 <title>CHIEF FEES — Bitcoin Fees &amp; Mempool Dashboard</title>
 <meta name="description" content="Live Bitcoin fee rates, mempool status, hashrate and difficulty adjustment dashboard.">
 <link rel="canonical" href="https://www.chiefke.com/chieffees/">
+<link rel="alternate" hreflang="en" href="https://www.chiefke.com/chieffees/">
+<link rel="alternate" hreflang="nl" href="https://www.chiefke.com/chieffees/nl/">
+<link rel="alternate" hreflang="x-default" href="https://www.chiefke.com/chieffees/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.chiefke.com/chieffees/">
 <meta property="og:title" content="ChiefFees">
 <meta property="og:description" content="Live Bitcoin fee rates, mempool status, hashrate and difficulty adjustment dashboard.">
 <meta property="og:site_name" content="chiefke">
+<meta property="og:locale" content="en_GB">
+<meta property="og:locale:alternate" content="nl_BE">
 <meta property="og:image" content="https://www.chiefke.com/chieffees/assets/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://www.chiefke.com/chieffees/assets/og-image.png">
 <meta name="twitter:site" content="@ChiefXBelgium">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"ChiefFees","url":"https://www.chiefke.com/chieffees/","description":"Live Bitcoin fee rates, mempool status, hashrate and difficulty adjustment dashboard.","inLanguage":"en","applicationCategory":"FinanceApplication","operatingSystem":"Web","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"image":"https://www.chiefke.com/chieffees/assets/og-image.png"}</script>
+<!-- HEADMETA:END -->
 <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -36,97 +45,101 @@
   </div>
   <div class="header-status">
     <div class="block-height" id="block-height-box">
-      <span class="label">BLOCK HEIGHT</span>
+      <span class="label" data-i18n="block_height">BLOCK HEIGHT</span>
       <span class="value mono" id="block-height">—</span>
       <span class="dot" id="block-height-dot"></span>
     </div>
-    <a id="btn-home" class="home-link" href="https://chiefke.com/" aria-label="All games" title="All games">⌂</a>
+    <div class="lang-links">
+      <a href="https://www.chiefke.com/chieffees/?lang=en" data-lang="en" hreflang="en" class="active" aria-current="true">EN</a>
+      <a href="https://www.chiefke.com/chieffees/nl/" data-lang="nl" hreflang="nl">NL</a>
+    </div>
+    <a id="btn-home" class="home-link" href="https://chiefke.com/" data-lang-hub="" data-i18n-aria="nav_hub" data-i18n-title="nav_hub" aria-label="All games" title="All games">⌂</a>
   </div>
 </header>
 
 <main>
 
   <!-- Live mining scene -->
-  <section class="scene-section" aria-label="Live mining scene">
+  <section class="scene-section" data-i18n-aria="aria_scene" aria-label="Live mining scene">
     <div class="scene-head">
-      <h2>LIVE MINING SCENE</h2>
+      <h2 data-i18n="h_scene">LIVE MINING SCENE</h2>
       <span class="dot" data-status-dot="scene"></span>
     </div>
     <div class="scene-canvas-wrap">
-      <canvas id="mining-scene" class="scene-canvas" role="img" aria-label="Animated Bitcoin mining scene driven by live mempool and hashrate data"></canvas>
+      <canvas id="mining-scene" class="scene-canvas" role="img" data-i18n-aria="aria_canvas" aria-label="Animated Bitcoin mining scene driven by live mempool and hashrate data"></canvas>
     </div>
     <div class="scene-foot">
-      <span>Queue = projected next block · fill = real block fill % · hammers = real hashrate · chain = real block heights</span>
+      <span data-i18n="scene_foot">Queue = projected next block · fill = real block fill % · hammers = real hashrate · chain = real block heights</span>
     </div>
   </section>
 
   <!-- Fee cards -->
-  <section class="fee-section" aria-label="Recommended fees">
+  <section class="fee-section" data-i18n-aria="aria_fees" aria-label="Recommended fees">
     <div class="fee-card" data-tier="fast">
       <div class="fee-card-glow"></div>
       <div class="fee-card-head">
         <span class="fee-icon">⚡</span>
-        <span class="fee-title">FAST</span>
+        <span class="fee-title" data-i18n="fast_title">FAST</span>
         <span class="dot" data-status-dot="fees"></span>
       </div>
       <div class="fee-value mono" id="fee-fast">—</div>
       <div class="fee-unit">sat/vB</div>
-      <div class="fee-sub">~10 min · next block</div>
+      <div class="fee-sub" data-i18n="fast_sub">~10 min · next block</div>
     </div>
 
     <div class="fee-card" data-tier="medium">
       <div class="fee-card-glow"></div>
       <div class="fee-card-head">
         <span class="fee-icon">◐</span>
-        <span class="fee-title">MEDIUM</span>
+        <span class="fee-title" data-i18n="medium_title">MEDIUM</span>
         <span class="dot" data-status-dot="fees"></span>
       </div>
       <div class="fee-value mono" id="fee-medium">—</div>
       <div class="fee-unit">sat/vB</div>
-      <div class="fee-sub">~30 min · 3 blocks</div>
+      <div class="fee-sub" data-i18n="medium_sub">~30 min · 3 blocks</div>
     </div>
 
     <div class="fee-card" data-tier="slow">
       <div class="fee-card-glow"></div>
       <div class="fee-card-head">
         <span class="fee-icon">🐢</span>
-        <span class="fee-title">SLOW</span>
+        <span class="fee-title" data-i18n="slow_title">SLOW</span>
         <span class="dot" data-status-dot="fees"></span>
       </div>
       <div class="fee-value mono" id="fee-slow">—</div>
       <div class="fee-unit">sat/vB</div>
-      <div class="fee-sub">~1 hr+ · economy</div>
+      <div class="fee-sub" data-i18n="slow_sub">~1 hr+ · economy</div>
     </div>
   </section>
 
   <div class="grid-2">
 
     <!-- Next block -->
-    <section class="panel" aria-label="Next block projection">
+    <section class="panel" data-i18n-aria="aria_next" aria-label="Next block projection">
       <div class="panel-head">
-        <h2>NEXT BLOCK</h2>
+        <h2 data-i18n="h_next">NEXT BLOCK</h2>
         <span class="dot" data-status-dot="nextblock"></span>
       </div>
       <div class="next-block-stats">
         <div class="stat">
-          <span class="stat-label">Median Fee</span>
+          <span class="stat-label" data-i18n="median_fee">Median Fee</span>
           <span class="stat-value mono" id="nb-median">—</span>
           <span class="stat-unit">sat/vB</span>
         </div>
         <div class="stat">
-          <span class="stat-label">Transactions</span>
+          <span class="stat-label" data-i18n="transactions">Transactions</span>
           <span class="stat-value mono" id="nb-txcount">—</span>
-          <span class="stat-unit">txs</span>
+          <span class="stat-unit" data-i18n="tx_unit">txs</span>
         </div>
         <div class="stat">
-          <span class="stat-label">Fee Range</span>
+          <span class="stat-label" data-i18n="fee_range">Fee Range</span>
           <span class="stat-value mono" id="nb-range">—</span>
           <span class="stat-unit">sat/vB</span>
         </div>
       </div>
       <div class="fill-bar-wrap">
         <div class="fill-bar-label">
-          <span>Block fill</span>
+          <span data-i18n="block_fill">Block fill</span>
           <span class="mono" id="nb-fill-pct">—</span>
         </div>
         <div class="fill-bar-track">
@@ -136,9 +149,9 @@
     </section>
 
     <!-- Hashrate -->
-    <section class="panel" aria-label="Network hashrate">
+    <section class="panel" data-i18n-aria="aria_hashrate" aria-label="Network hashrate">
       <div class="panel-head">
-        <h2>HASHRATE</h2>
+        <h2 data-i18n="h_hashrate">HASHRATE</h2>
         <span class="dot" data-status-dot="hashrate"></span>
       </div>
       <div class="hashrate-main">
@@ -147,7 +160,7 @@
       </div>
       <canvas id="hashrate-sparkline" class="sparkline" height="60"></canvas>
       <div class="hashrate-foot">
-        <span>3 day average</span>
+        <span data-i18n="avg_3d">3 day average</span>
       </div>
     </section>
 
@@ -156,9 +169,9 @@
   <div class="grid-2">
 
     <!-- Difficulty adjustment -->
-    <section class="panel" aria-label="Difficulty adjustment">
+    <section class="panel" data-i18n-aria="aria_diff" aria-label="Difficulty adjustment">
       <div class="panel-head">
-        <h2>DIFFICULTY ADJUSTMENT</h2>
+        <h2 data-i18n="h_diff">DIFFICULTY ADJUSTMENT</h2>
         <span class="dot" data-status-dot="difficulty"></span>
       </div>
       <div class="diff-body">
@@ -169,20 +182,20 @@
           </svg>
           <div class="diff-ring-center">
             <span class="mono" id="diff-remaining-blocks">—</span>
-            <span class="diff-ring-sublabel">blocks left</span>
+            <span class="diff-ring-sublabel" data-i18n="blocks_left">blocks left</span>
           </div>
         </div>
         <div class="diff-stats">
           <div class="stat">
-            <span class="stat-label">Estimated change</span>
+            <span class="stat-label" data-i18n="est_change">Estimated change</span>
             <span class="stat-value mono" id="diff-change">—</span>
           </div>
           <div class="stat">
-            <span class="stat-label">Estimated retarget date</span>
+            <span class="stat-label" data-i18n="est_date">Estimated retarget date</span>
             <span class="stat-value mono" id="diff-date">—</span>
           </div>
           <div class="stat">
-            <span class="stat-label">Progress</span>
+            <span class="stat-label" data-i18n="progress">Progress</span>
             <span class="stat-value mono" id="diff-progress">—</span>
           </div>
         </div>
@@ -190,35 +203,35 @@
     </section>
 
     <!-- Calculator -->
-    <section class="panel" aria-label="Fee calculator">
+    <section class="panel" data-i18n-aria="aria_calc" aria-label="Fee calculator">
       <div class="panel-head">
-        <h2>SAT/VB CALCULATOR</h2>
+        <h2 data-i18n="h_calc">SAT/VB CALCULATOR</h2>
         <span class="dot" data-status-dot="prices"></span>
       </div>
       <div class="calc-body">
-        <label class="calc-label" for="calc-size">Transaction size (vBytes)</label>
+        <label class="calc-label" for="calc-size" data-i18n="tx_size">Transaction size (vBytes)</label>
         <input type="number" id="calc-size" class="calc-input mono" value="140" min="1" step="1">
 
         <div class="preset-row">
-          <button type="button" class="preset-btn" data-size="140">140 vB — 1-in-2-out segwit</button>
+          <button type="button" class="preset-btn" data-size="140" data-i18n="preset_segwit">140 vB — 1-in-2-out segwit</button>
           <button type="button" class="preset-btn" data-size="110">110 vB — taproot</button>
           <button type="button" class="preset-btn" data-size="250">250 vB — legacy</button>
         </div>
 
-        <label class="calc-label" for="calc-tier">Fee tier</label>
+        <label class="calc-label" for="calc-tier" data-i18n="fee_tier">Fee tier</label>
         <select id="calc-tier" class="calc-select mono">
-          <option value="fast">Fast</option>
-          <option value="medium" selected>Medium</option>
-          <option value="slow">Slow</option>
+          <option value="fast" data-i18n="opt_fast">Fast</option>
+          <option value="medium" selected data-i18n="opt_medium">Medium</option>
+          <option value="slow" data-i18n="opt_slow">Slow</option>
         </select>
 
         <div class="calc-output">
           <div class="calc-result">
-            <span class="calc-result-label">Total fee</span>
+            <span class="calc-result-label" data-i18n="total_fee">Total fee</span>
             <span class="calc-result-value mono" id="calc-sats">— sats</span>
           </div>
           <div class="calc-result">
-            <span class="calc-result-label">≈ EUR</span>
+            <span class="calc-result-label" data-i18n="approx_eur">≈ EUR</span>
             <span class="calc-result-value mono" id="calc-eur">— €</span>
           </div>
         </div>
@@ -230,10 +243,10 @@
 </main>
 
 <!-- CHIEF-FOOTER:START -->
-<!-- GENERATED by chief_brand_sync_engine.py — bron chief-assets brand/footer/chief-footer.html sha256:12b914039080 cfg:4e3f8661 — NIET MET DE HAND BEWERKEN -->
+<!-- GENERATED by chief_brand_sync_engine.py — bron chief-assets brand/footer/chief-footer.html sha256:12b914039080 cfg:f45e4882 — NIET MET DE HAND BEWERKEN -->
 <footer class="chief-footer">
   <div class="cf-inner">
-    <p class="cf-line">Data via <span class="cf-mono">mempool.space</span> API · refreshes every 30s · last updated <span class="cf-mono" id="last-updated">—</span></p>
+    <p class="cf-line"><span class="cf-en">Data via mempool.space API · refreshes every 30s · last updated </span><span class="cf-nl" lang="nl">Data via de API van mempool.space · ververst elke 30 s · bijgewerkt om </span><span class="cf-mono" id="last-updated">—</span></p>
     <nav class="cf-links" aria-label="Footer"><a class="cf-en" href="https://chiefke.com" rel="noopener">More tools → chiefke.com</a><a class="cf-nl" lang="nl" href="https://chiefke.com/nl/" rel="noopener">Meer spellen en tools → chiefke.com</a></nav>
     <nav class="cf-links cf-social" aria-label="Chiefke"><a href="https://www.facebook.com/playchiefgames" target="_blank" rel="noopener">Facebook</a><a href="https://www.youtube.com/@playchiefgames" target="_blank" rel="noopener">YouTube</a><a href="https://www.tiktok.com/@playchiefgames" target="_blank" rel="noopener">TikTok</a><a href="https://x.com/ChiefXBelgium" target="_blank" rel="noopener" aria-label="X: @ChiefXBelgium"><span aria-hidden="true">𝕏</span> @ChiefXBelgium</a></nav>
     <nav class="cf-links cf-legal" aria-label="Privacy &amp; contact"><a class="cf-en" href="https://chiefke.com/privacy/#chieffees">Privacy</a><a class="cf-nl" lang="nl" href="https://chiefke.com/nl/privacy/#chieffees">Privacy</a><a class="cf-en" href="https://chiefke.com/terms/">Terms</a><a class="cf-nl" lang="nl" href="https://chiefke.com/nl/terms/">Voorwaarden</a><a href="mailto:info@chiefke.com">info@chiefke.com</a><a href="https://m.me/playchiefgames" target="_blank" rel="noopener">Messenger</a></nav>
@@ -242,6 +255,97 @@
 </footer>
 <!-- CHIEF-FOOTER:END -->
 
+<script type="application/json" id="i18n">
+{"en": {
+  "meta_title": "CHIEF FEES — Bitcoin Fees & Mempool Dashboard",
+  "meta_desc": "Live Bitcoin fee rates, mempool status, hashrate and difficulty adjustment dashboard.",
+  "og_title": "ChiefFees",
+  "block_height": "BLOCK HEIGHT",
+  "nav_hub": "All games",
+  "aria_scene": "Live mining scene",
+  "h_scene": "LIVE MINING SCENE",
+  "aria_canvas": "Animated Bitcoin mining scene driven by live mempool and hashrate data",
+  "scene_foot": "Queue = projected next block · fill = real block fill % · hammers = real hashrate · chain = real block heights",
+  "aria_fees": "Recommended fees",
+  "fast_title": "FAST",
+  "medium_title": "MEDIUM",
+  "slow_title": "SLOW",
+  "fast_sub": "~10 min · next block",
+  "medium_sub": "~30 min · 3 blocks",
+  "slow_sub": "~1 hr+ · economy",
+  "aria_next": "Next block projection",
+  "h_next": "NEXT BLOCK",
+  "median_fee": "Median Fee",
+  "transactions": "Transactions",
+  "tx_unit": "txs",
+  "fee_range": "Fee Range",
+  "block_fill": "Block fill",
+  "aria_hashrate": "Network hashrate",
+  "h_hashrate": "HASHRATE",
+  "avg_3d": "3 day average",
+  "aria_diff": "Difficulty adjustment",
+  "h_diff": "DIFFICULTY ADJUSTMENT",
+  "blocks_left": "blocks left",
+  "est_change": "Estimated change",
+  "est_date": "Estimated retarget date",
+  "progress": "Progress",
+  "aria_calc": "Fee calculator",
+  "h_calc": "SAT/VB CALCULATOR",
+  "tx_size": "Transaction size (vBytes)",
+  "preset_segwit": "140 vB — 1-in-2-out segwit",
+  "fee_tier": "Fee tier",
+  "opt_fast": "Fast",
+  "opt_medium": "Medium",
+  "opt_slow": "Slow",
+  "total_fee": "Total fee",
+  "approx_eur": "≈ EUR",
+  "waiting": "waiting for miner · {min} min since last block"
+}, "nl": {
+  "meta_title": "Bitcoin-transactiekosten nu: live fees en mempool — ChiefFees",
+  "meta_desc": "Live bitcoin-transactiekosten in sat/vB, het volgende blok, hashrate en difficulty. Met rekenhulp, zonder account.",
+  "og_title": "Bitcoin-transactiekosten nu: live fees en mempool — ChiefFees",
+  "block_height": "BLOKHOOGTE",
+  "nav_hub": "Alle spellen",
+  "aria_scene": "Live mining-animatie",
+  "h_scene": "LIVE MINING",
+  "aria_canvas": "Bitcoin-mining als animatie, gestuurd door live mempool- en hashratecijfers",
+  "scene_foot": "Wachtrij = verwacht volgend blok · vulling = echte blokvulling in % · hamers = echte hashrate · ketting = echte blokhoogtes",
+  "aria_fees": "Aanbevolen fees",
+  "fast_title": "SNEL",
+  "medium_title": "GEMIDDELD",
+  "slow_title": "TRAAG",
+  "fast_sub": "~10 min · volgend blok",
+  "medium_sub": "~30 min · 3 blokken",
+  "slow_sub": "~1 uur of meer · zuinig",
+  "aria_next": "Verwacht volgend blok",
+  "h_next": "VOLGEND BLOK",
+  "median_fee": "Mediane fee",
+  "transactions": "Transacties",
+  "tx_unit": "tx",
+  "fee_range": "Fees van – tot",
+  "block_fill": "Blokvulling",
+  "aria_hashrate": "Hashrate van het netwerk",
+  "h_hashrate": "HASHRATE",
+  "avg_3d": "Gemiddelde over 3 dagen",
+  "aria_diff": "Aanpassing van de difficulty",
+  "h_diff": "AANPASSING DIFFICULTY",
+  "blocks_left": "blokken te gaan",
+  "est_change": "Verwachte wijziging",
+  "est_date": "Verwachte datum",
+  "progress": "Voortgang",
+  "aria_calc": "Rekenhulp voor fees",
+  "h_calc": "SAT/VB-REKENHULP",
+  "tx_size": "Grootte van de transactie (vBytes)",
+  "preset_segwit": "140 vB — segwit, 1 in, 2 uit",
+  "fee_tier": "Snelheid",
+  "opt_fast": "Snel",
+  "opt_medium": "Gemiddeld",
+  "opt_slow": "Traag",
+  "total_fee": "Totale fee",
+  "approx_eur": "≈ EUR",
+  "waiting": "wachten op een miner · {min} min sinds het vorige blok"
+}}
+</script>
 <script src="app.js"></script>
 </body>
 </html>

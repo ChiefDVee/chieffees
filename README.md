@@ -1,7 +1,7 @@
 # CHIEF FEES
 
 Static, single-page Bitcoin fees & mempool dashboard. Dark theme, Bitcoin orange
-accents, no frameworks, no build step. Pure HTML/CSS/vanilla JS.
+accents, no frameworks. Pure HTML/CSS/vanilla JS. English on `/`, Dutch on `/nl/`.
 
 Shows:
 - Live BTC block height
@@ -51,7 +51,13 @@ like a new block was found.
 - `app.js` — vanilla JS: fetches, rendering, calculator logic, sparkline
   canvas, and the mining scene engine
 
-No dependencies, no `npm install`, no build tooling of any kind.
+- `tool-lang.js` — language switch in place (EN | NL), no request
+- `build.py` — writes `nl/index.html` and the meta block of both pages
+
+No dependencies, no `npm install`. All texts (EN + NL) live in the JSON block
+`id="i18n"` in `index.html`. After changing that file run
+`/usr/bin/python3 build.py` (`--check` only compares); never edit
+`nl/index.html` by hand.
 
 ## Local preview
 
@@ -71,5 +77,5 @@ The site is served by the chiefke app on `https://www.chiefke.com/chieffees/`
 GitHub Pages is off (retired 2026-12-10); there is no `CNAME` and
 `fees.chiefke.com` is no longer used. All asset paths are relative.
 
-No CI, no secrets, no server-side code — it's just three static files calling
+No CI, no secrets, no server-side code — it's just static files calling
 a public API directly from the browser.
