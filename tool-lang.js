@@ -17,9 +17,20 @@
    data-i18n-aria|title|ph = aria-label|title|placeholder. ToolLang.t(sleutel, {naam: waarde}) vult {naam} in.
    Links: data-lang-href="<sub>" = pagina van de tool in deze taal; data-lang-hub="<pad>" = hubpagina (NL → <hub>nl/<pad>).
    Knoppen: <a data-lang="nl" href="…">. Met een i18n-blok wisselt de knop ter plaatse (geen request, velden en uitslag blijven);
-   zonder i18n-blok (hulppagina) is het een gewone link. */
+   zonder i18n-blok (hulppagina) is het een gewone link.
+   Herkomst [2026-12-18]: ?ref=<kanaal> (whitelist 00_SCRIPTS/engines/chiefke_ref_sources.json) leest enkel de log-analyzer uit
+   de serverlog. Als allereerste, vóór de taalomleiding, gaat ref (en enkel ref) uit de adresbalk via history.replaceState;
+   andere parameters blijven byte-identiek, de hash blijft. Niets bewaard, geen invloed op taal, canonical of og:url.
+   Zelfde gedrag als ChiefBase.stripRef (base.js) en src/ref-strip.js van de hub. */
 (function (W) {
   "use strict";
+  try {
+    var RL = W.location, RS = RL.search;
+    if (/[?&]ref(=|&|$)/.test(RS)) {
+      var RQ = RS.replace(/^\?/, "").split("&").filter(function (p) { return p && !/^ref(=|$)/.test(p); });
+      W.history.replaceState(W.history.state, "", RL.pathname + (RQ.length ? "?" + RQ.join("&") : "") + RL.hash);
+    }
+  } catch (e) { /* geen history: ref blijft staan, verder geen gevolg */ }
   var D = W.document, H = D.documentElement, LS = "chiefke.lang", SHARED = ["en", "nl"];
   var LANGS = (H.getAttribute("data-langs") || "en").split(" ");
   var BASE = H.getAttribute("data-lang-base") || "/", SUB = H.getAttribute("data-lang-sub");
